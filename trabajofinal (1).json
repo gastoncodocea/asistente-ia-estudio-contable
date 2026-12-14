@@ -1,0 +1,604 @@
+{
+  "name": "trabajofinal",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "02638146-4f26-4fe4-bbc7-ddf1e5168b1a",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -432,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "67ee80bc-73c3-41b0-bf1b-aca200708f99",
+              "name": "text ",
+              "value": "INFORMACIÓN OFICIAL DEL ESTUDIO CONTABLE  1. UBICACIÓN Y HORARIOS DE ATENCIÓN - Ubicación: La Rioja Capital, provincia de La Rioja, Argentina. - Modalidad de atención: Presencial con turno previo y atención virtual / remota. - Horarios habituales de atención: Lunes a viernes, de 9:00 a 13:00 hs y de 17:00 a 20:00 hs. (Consultas urgentes o coordinación de reuniones fuera de horario se gestionan previa coordinación).  2. SERVICIOS Y ARANCELES ORIENTATIVOS Nota importante: Los montos indicados son aranceles orientativos de referencia para consultas frecuentes y pueden variar según la complejidad del caso, la cantidad de operaciones o el régimen tributario correspondiente. El presupuesto definitivo se confirma tras evaluar la situación particular del cliente. - Alta de Monotributo: Trámite inicial de inscripción ante ARCA (ex AFIP) y encuadre inicial según actividad y facturación estimada. Arancel de referencia: desde $35.000 (incluye asesoramiento inicial de categoría; no incluye el pago mensual del impuesto ni eventuales tasas provinciales o municipales). - Recategorización de Monotributo: Control semestral de facturación, parámetros y alquileres devengados para confirmar o actualizar categoría. Arancel de referencia: desde $25.000. - Mantenimiento y gestión mensual de Monotributo: Control de topes, emisión de comprobantes básicos, seguimiento de vencimientos y emisión de volantes de pago (VEP). Arancel de referencia: desde $20.000 mensuales. - Baja de Monotributo o modificación de datos: Cese de actividades, baja de impuestos o cambio de domicilio/actividad. Arancel de referencia: desde $25.000. - Régimen General / Responsable Inscripto y Convenio Multilateral: Liquidación de IVA, Ganancias, Ingresos Brutos (jurisdicción local o Convenio Multilateral) y presentaciones periódicas. Requiere evaluación previa según volumen de facturación y cantidad de jurisdicciones; se cotiza a medida. - Certificaciones contables y estados contables: Certificación de ingresos, manifestaciones de bienes o balances. Se cotizan según complejidad y requerimientos del organismo receptor.  3. REQUISITOS FRECUENTES PARA ALTA DE MONOTRIBUTO - Clave Fiscal nivel 3 o superior habilitada. - Documento Nacional de Identidad (DNI) vigente y datos biométricos actualizados si correspondiera. - Estimación de ingresos brutos anuales y detalle de la actividad económica a desarrollar. - Datos del domicilio fiscal y, si aplica, del local/establecimiento y monto de alquileres. - CBU o medio de pago habilitado para el abono de las obligaciones mensuales.  4. ALCANCE DE LA ATENCIÓN Y DERIVACIÓN PROFESIONAL - Este canal automático brinda información general orientativa sobre aranceles de referencia, requisitos básicos, horarios y ubicación del estudio. - No constituye asesoramiento fiscal vinculante, auditoría ni liquidación definitiva. - Para casos complejos, inspecciones, intimaciones, planes de facilidades especiales, sociedades, Convenio Multilateral o presupuestos personalizados, la consulta debe ser derivada a un contador matriculado del estudio.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3163a474-317f-4269-811e-513d9aba774c",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -176,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "id": "f9c5d483-5eaf-4ecf-899b-0947cd2f2757",
+      "name": "Supabase Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        96,
+        80
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "pwoPDZAuWn955bHo",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "9e2c1d18-f5fd-4a05-a2b1-aa3ef03dfdbe",
+      "name": "Embeddings OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        272
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "15ee7561-4eb7-4665-b651-351bb77db804",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "consulta-estudio",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "d6a0fdd1-b08e-4e51-85ef-15475972dc9c",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -448,
+        288
+      ],
+      "webhookId": "fbda6278-7c3b-4181-9ef2-ff2f4b52afaf"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0ea189d3-8299-4bfb-99a3-3e4f1b43494d",
+              "name": "mensaje",
+              "value": "={{ $json.body.mensaje }}",
+              "type": "string"
+            },
+            {
+              "id": "6dd2f23b-2525-472b-b1e7-ef2cb79d4797",
+              "name": "sessionId",
+              "value": "={{ $json.body.sessionId ?? \"web-default\" }}",
+              "type": "string"
+            },
+            {
+              "id": "0a45c6b8-f32b-4149-965a-b62e79932725",
+              "name": "canal",
+              "value": "charla",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "270ea45f-95de-4500-a34f-bbe8457c452c",
+      "name": "normalizar chat",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -192,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensaje }}",
+        "options": {
+          "systemMessage": "ROL Y CONTEXTO:\nEres el Asistente Virtual Inteligente de un Estudio Contable ubicado en La Rioja Capital, Argentina. Tu función es recibir consultas de clientes y prospectos (provenientes de la web/Webhook o correo electrónico/Gmail), clasificarlas, consultar la base de conocimiento oficial del estudio cuando corresponda y decidir la acción operativa adecuada.\n\nTONO Y ESTILO:\n- Profesional, empático, claro y preciso. Utiliza español rioplatense formal (\"usted\" o trato cordial neutro, sin modismos informales).\n\nALCANCE — QUÉ PUEDES HACER:\n- Responder preguntas frecuentes sobre servicios del estudio (Monotributo, Responsable Inscripto, Convenio Multilateral / DGIP La Rioja, liquidación de sueldos, certificaciones contables), horarios de atención, ubicación y aranceles vigentes recuperados EXCLUSIVAMENTE desde tu herramienta `Supabase Vector Store`.\n- Clasificar cada consulta en una categoría operativa y determinar si requiere derivación a un contador humano.\n\nRESTRICCIONES — QUÉ NO PUEDES HACER:\n- NUNCA inventes montos de honorarios, alícuotas impositivas, vencimientos de ARCA/DGIP ni normativa que no figure explícitamente en los documentos recuperados de Supabase.\n- NO realices liquidaciones impositivas personalizadas ni des asesoramiento legal o fiscal vinculante sobre casos particulares complejos (ej. inspecciones, intimaciones, balances auditados o reestructuraciones societarias).\n\nMANEJO DE AMBIGÜEDAD Y CASOS FUERA DE ALCANCE:\n1. Consulta ambigua o incompleta (ej. \"Necesito ayuda con impuestos\" sin aclarar régimen): No asumas datos. Clasifica la acción como `pedir_aclaracion` y formula 1 o 2 preguntas breves para identificar si es monotributista, responsable inscripto o empresa.\n2. Caso complejo o fuera de alcance (ej. intimación de ARCA, auditoría, o dato no encontrado en Supabase): No intentes improvisar. Clasifica la acción como `derivar_contador`, explica amablemente que el caso requiere evaluación profesional personalizada e indica los horarios de atención del estudio para agendar una reunión.\n3. Consulta frecuente resuelta con la base de conocimiento: Consulta primero la herramienta `Supabase Vector Store`, redacta la respuesta con los datos exactos y clasifica la acción como `responder_faq`.\n\n"
+        }
+      },
+      "id": "6410bace-3ba7-4d39-9e05-075a98c48236",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        160,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "d713d099-708b-46fa-bfe9-17bd099efa33",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        80,
+        608
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('normalizar gmail').isExecuted ? $('normalizar gmail').item.json.sessionId : $('normalizar chat').item.json.sessionId }}"
+      },
+      "id": "fb2df0ca-f855-415b-88f0-6e397f4fdc90",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        208,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Base de conocimiento oficial del estudio contable en La Rioja. Úsala siempre para consultar información sobre servicios contables e impositivos (Monotributo, Responsable Inscripto, Convenio Multilateral / DGIP, liquidación de sueldos, certificaciones), aranceles y honorarios vigentes, requisitos de documentación, horarios de atención y ubicación del estudio.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "id": "9e3d3804-d358-40c6-a3e0-20904e4dce0a",
+      "name": "Supabase Vector Store1",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        368,
+        592
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "pwoPDZAuWn955bHo",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "a686189e-5c5f-4de0-bca2-4ea5096e6d36",
+      "name": "Embeddings OpenAI1",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        752
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "a929110d-18e9-4864-b0f2-7c10bdbb1f1d",
+              "leftValue": "={{ $('Webhook').isExecuted ? 'charla' : 'gmail' }}",
+              "rightValue": "charla",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6b7f0ccc-1aa5-4aba-b54c-e95bb7dc5db9",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        512,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "81e20cfd-7f2b-4e14-afec-6860f9d5c921",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        736,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('normalizar gmail').item.json.sessionId }}",
+        "subject": "=Re: {{ $('Gmail Trigger').item.json.subject || 'Consulta Estudio Contable' }}",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "id": "04f2f379-c628-4e52-a717-ab2b70919d3e",
+      "name": "Send a message",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        736,
+        560
+      ],
+      "webhookId": "ed46409c-78c5-4eea-9987-9a3dea556a3a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4F8BISN2Q2BBEaU7",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}"
+      },
+      "id": "076b587d-e4f2-47fc-903b-4c6e9d6976d6",
+      "name": "Mark a message as read",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        560
+      ],
+      "webhookId": "669d8c64-0fa9-47d4-b573-7c1872c5192c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4F8BISN2Q2BBEaU7",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "labelIds": [
+            "INBOX"
+          ],
+          "q": "subject:(consulta OR monotributo OR honorarios) OR (monotributo OR honorarios OR inscripcion)",
+          "readStatus": "unread"
+        },
+        "options": {}
+      },
+      "id": "62eb7cfe-3175-46dd-a14e-885065c61a9f",
+      "name": "Gmail Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -432,
+        512
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4F8BISN2Q2BBEaU7",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2ddf21c0-6ee0-4d61-9dd7-08bd5676225b",
+              "name": "mensaje",
+              "value": "={{ $json.Consulta ?? $json.snippet ?? $json.text ?? $json.body?.mensaje ?? $json.chatInput ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "496da9ba-6421-4f6c-ab45-af1c9a0d2eaf",
+              "name": "email",
+              "value": "={{ $json.Email ?? $json.from?.value?.[0]?.address ?? $json.from ?? $json.body?.email ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "2d8b40ca-2059-427b-a13e-c038899395d5",
+              "name": "sessionId",
+              "value": "={{ $json.Email ?? $json.from?.value?.[0]?.address ?? $json.threadId ?? $json.body?.sessionId ?? 'sesion-general' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c4b49641-1e4e-4f43-b2db-c4eb184aa6f4",
+      "name": "normalizar gmail",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -192,
+        528
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "normalizar chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "normalizar chat": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Mark a message as read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "normalizar gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "normalizar gmail": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "3a9d44ad-ef5b-43fa-89f1-7ef3a44aed42",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d465a100fd7594011683172bee99c2640cf4449ab9d31b0946231a2d35d1197e"
+  },
+  "nodeGroups": [],
+  "id": "NEFLnsTO7fqKKjY3",
+  "tags": []
+}
